@@ -1,0 +1,203 @@
+﻿@model Group5ECommerceApp.Models.ViewModels.HomeIndexViewModel
+@{
+    ViewData["Title"] = "Home Page";
+    var banners = Model?.Banners ?? new List<Group5ECommerceApp.Models.Banner>();
+}
+
+<!--slider area start-->
+<section class="slider_section mb-63" style="margin-top:0">
+	<div class="slider_area slick_slider_activation" data-slick='{
+            "slidesToShow": 1,
+            "slidesToScroll": 1,
+            "arrows": true,
+            "dots": true,
+            "autoplay": false,
+            "speed": 300,
+            "infinite": true
+        }'>
+		@if (banners != null && banners.Count > 0)
+		{
+			var sliders = banners.Where(x => x.Position == "Slider").OrderBy(x => x.Priority).ToList();
+
+
+			foreach (var item in sliders)
+			{
+                <div class="single_slider d-flex align-items-center" data-bgimg="@Url.Content($"~/images/banners/{item.ImageName}")">
+					<div class="container">
+						<div class="row">
+							<div class="col-lg-6 col-md-7">
+                                <div class="slider_text">
+									<span>Lookbook</span>
+									<h1>@item.Title</h1>
+									<p class="subtitle-custom">@item.SubTitle</p>
+                                    @if (!string.IsNullOrWhiteSpace(item.Link))
+                                    {
+                                        <a class="btn btn-primary" href="@item.Link">Explore Now</a>
+                                    }
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			}
+		}
+	</div>
+</section>
+<!--slider area end-->
+<!--shipping section start-->
+<section class="shipping_section mb-102">
+	<div class="container">
+		<div class="row">
+			<div class="col-12">
+				<div class="shipping_inner d-flex justify-content-between">
+					<div class="single_shipping d-flex align-items-center">
+						<div class="shipping_icon">
+							<i class="icon-cursor icons"></i>
+						</div>
+						<div class="shipping_text">
+							<h3>Free Shipping</h3>
+							<p>Orders over $100</p>
+						</div>
+					</div>
+					<div class="single_shipping d-flex align-items-center">
+						<div class="shipping_icon">
+							<i class="icon-reload icons"></i>
+						</div>
+						<div class="shipping_text">
+							<h3>Free Returns</h3>
+							<p>Within 30 days</p>
+						</div>
+					</div>
+					<div class="single_shipping d-flex align-items-center">
+						<div class="shipping_icon">
+							<i class="icon-lock icons"></i>
+						</div>
+						<div class="shipping_text">
+							<h3>100% Payment Secure</h3>
+							<p>Payment Online</p>
+						</div>
+					</div>
+					<div class="single_shipping d-flex align-items-center">
+						<div class="shipping_icon">
+							<i class="icon-tag icons"></i>
+						</div>
+						<div class="shipping_text">
+							<h3>Affordable Price</h3>
+							<p>Guaranteed</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+<!--shipping section end-->
+<!-- banner section start -->
+<section class="banner_section mb-109">
+	<div class="container">
+		<div class="banner_container d-flex">
+
+			@if (banners != null && banners.Count > 0)
+			{
+				var bannerList = banners.Where(x => x.Position == "Banner1").OrderBy(x => x.Priority).ToList();
+				foreach (var item in bannerList)
+				{
+                    <figure class="single_banner position-relative mr-30">
+                        <img src="@Url.Content($"~/images/banners/{item.ImageName}")" alt="@item.Title">
+						<figcaption class="banner_text position-absolute">
+							<h3>@item.Title</h3>
+							<p>@item.SubTitle</p>
+							@if (!string.IsNullOrEmpty(item.Link))
+							{
+                                <a class="btn btn-primary" href="@item.Link">Shop Now</a>
+							}
+						</figcaption>
+					</figure>
+				}
+			}
+
+
+		</div>
+	</div>
+</section>
+<!-- banner section end -->
+<!-- featured products (dynamic) start -->
+@if (Model?.BestSellingProducts != null && Model.BestSellingProducts.Any())
+{
+    <section class="product_section mb-96">
+        <div class="container">
+            <div class="product_header d-flex justify-content-between mb-50">
+                <div class="section_title">
+                    <h2>best selling items</h2>
+                </div>
+                <div class="all_product">
+                    <a asp-controller="Products" asp-action="Index">All Product</a>
+                </div>
+            </div>
+            <div class="row">
+                @foreach (var product in Model.BestSellingProducts)
+                {
+                    @await Html.PartialAsync("~/Views/Products/_ProductCard.cshtml", product)
+                }
+            </div>
+        </div>
+    </section>
+}
+<!-- featured products (dynamic) end -->
+<!-- new arrivals (dynamic) start -->
+@if (Model?.NewArrivalProducts != null && Model.NewArrivalProducts.Any())
+{
+    <section class="product_section mb-96">
+        <div class="container">
+            <div class="product_header d-flex justify-content-between mb-50">
+                <div class="section_title">
+                    <h2>new arrivals</h2>
+                </div>
+                <div class="all_product">
+                    <a asp-controller="Products" asp-action="Index">All Product</a>
+                </div>
+            </div>
+            <div class="row">
+                @foreach (var product in Model.NewArrivalProducts)
+                {
+                    @await Html.PartialAsync("~/Views/Products/_ProductCard.cshtml", product)
+                }
+            </div>
+        </div>
+    </section>
+}
+<!-- banner section start -->
+<section class="banner_section banner_style2 mb-109">
+	<div class="container-fluid">
+		<div class="row">
+
+			@if (banners != null && banners.Count > 0)
+			{
+				var bannerList2 = banners.Where(x => x.Position == "Banner2").OrderBy(x => x.Priority).ToList();
+				foreach (var item in bannerList2)
+				{
+					<div class="col-lg-6 col-md-6 col-sm-6">
+						<figure class="single_banner position-relative">
+							<img src="/images/banners/@item.ImageName" alt="">
+							<div class="banner_text position-absolute">
+								<h3>@item.Title</h3>
+								<p>@item.SubTitle</p>
+								@if (!string.IsNullOrEmpty(item.Link))
+								{
+
+									<a class="btn btn-primary" href="@item.Link">Shop Now</a>
+								}
+							</div>
+							<div class="banner_tag">
+								<span>new arrivals <br> women</span>
+							</div>
+						</figure>
+					</div>
+				}
+			}
+
+
+
+		</div>
+	</div>
+</section>

@@ -1,0 +1,16 @@
+@using Group5ECommerceApp.Models.QueryParameters
+@model OrderQueryParameters
+@{
+    var currentSort = $"{Model.SortBy}{(Model.SortDescending ? "_desc" : "")}";
+}
+
+<option value="id" selected="@(currentSort == "id")">Order ID (Low-High)</option>
+<option value="id_desc" selected="@(currentSort == "id_desc")">Order ID (High-Low)</option>
+<option value="createdate" selected="@(currentSort == "createdate")">Date (Oldest First)</option>
+<option value="createdate_desc" selected="@(currentSort == "createdate_desc")">Date (Newest First)</option>
+<option value="total" selected="@(currentSort == "total")">Total (Low-High)</option>
+<option value="total_desc" selected="@(currentSort == "total_desc")">Total (High-Low)</option>
+<option value="status" selected="@(currentSort == "status")">Status (A-Z)</option>
+<option value="status_desc" selected="@(currentSort == "status_desc")">Status (Z-A)</option>
+<option value="user" selected="@(currentSort == "user")">Customer (A-Z)</option>
+<option value="user_desc" selected="@(currentSort == "user_desc")">Customer (Z-A)</option>

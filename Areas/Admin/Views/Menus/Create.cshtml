@@ -1,0 +1,122 @@
+﻿@model Group5ECommerceApp.Models.Menu
+
+@{
+    ViewData["Title"] = "Create Menu";
+    
+    // Page Header Data
+    ViewData["PageTitle"] = "Create New Menu";
+    ViewData["PageSubtitle"] = "Add a new menu item to your website navigation";
+    ViewData["PageIcon"] = "fas fa-plus-circle";
+    ViewData["BackUrl"] = Url.Action("Index");
+    ViewData["BackText"] = "Back to Menus";
+    
+    // Form Layout Data
+    ViewData["FormTitle"] = "Menu Details";
+    ViewData["FormIcon"] = "fas fa-edit";
+}
+
+@await Html.PartialAsync("_AdminPageHeader")
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card dashboard-card">
+            <div class="card-header">
+                <h5 class="card-title mb-0"><i class="fas fa-edit me-2"></i>Menu Details</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="MenuTitle" class="form-label">
+                                <i class="fas fa-tag me-1"></i>Menu Title
+                            </label>
+                            <input asp-for="MenuTitle" class="form-control" placeholder="Enter menu title" />
+                            <div class="form-text">This text will appear in the navigation</div>
+                            <span asp-validation-for="MenuTitle" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Type" class="form-label">
+                                <i class="fas fa-map-marker-alt me-1"></i>Menu Position
+                            </label>
+                            <select asp-for="Type" class="form-select">
+                                <option value="">Select position...</option>
+                                <option value="Top">Top Navigation (Header)</option>
+                                <option value="Bottom">Footer Navigation</option>
+                            </select>
+                            <div class="form-text">Where this menu will appear on your website</div>
+                            <span asp-validation-for="Type" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Link" class="form-label">
+                            <i class="fas fa-link me-1"></i>Menu Link
+                        </label>
+                        <input asp-for="Link" type="text" class="form-control" placeholder="index.html or shop.html" />
+                        <div class="form-text">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Use HTML file names (index.html, shop.html) for internal pages or full URLs (https://...) for external links
+                        </div>
+                        <span asp-validation-for="Link" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Create Menu
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card dashboard-card">
+            <div class="card-header">
+                <h5 class="card-title mb-0"><i class="fas fa-info-circle me-2"></i>Menu Guidelines</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <h6><i class="fas fa-arrow-up me-1 text-success"></i>Top Navigation</h6>
+                    <ul class="small text-muted mb-0">
+                        <li>Appears in the main website header</li>
+                        <li>Best for important pages (Home, Products, etc.)</li>
+                        <li>Limited space - keep concise</li>
+                    </ul>
+                </div>
+                
+                <div class="mb-3">
+                    <h6><i class="fas fa-arrow-down me-1 text-info"></i>Footer Navigation</h6>
+                    <ul class="small text-muted mb-0">
+                        <li>Appears in the website footer</li>
+                        <li>Good for secondary pages (Privacy, Terms, etc.)</li>
+                        <li>More space available</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h6><i class="fas fa-link me-1 text-primary"></i>Link Examples</h6>
+                    <ul class="small text-muted mb-0">
+                        <li><code>index.html</code> - Home page</li>
+                        <li><code>shop.html</code> - Shop page</li>
+                        <li><code>product-details.html</code> - Product details</li>
+                        <li><code>https://example.com</code> - External site</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    
+}

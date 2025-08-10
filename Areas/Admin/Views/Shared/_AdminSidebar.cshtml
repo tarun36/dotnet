@@ -1,0 +1,21 @@
+@{
+    var sections = ViewData["SidebarSections"] as List<object> ?? new List<object>();
+}
+
+@foreach (dynamic section in sections)
+{
+    <div class="card dashboard-card @(section.MarginTop != null && section.MarginTop ? "mt-4" : "")">
+        <div class="card-header">
+            <h5 class="card-title mb-0">
+                @if (!string.IsNullOrEmpty((string)section.Icon))
+                {
+                    <i class="@((string)section.Icon) me-2"></i>
+                }
+                @((string)section.Title)
+            </h5>
+        </div>
+        <div class="card-body">
+            @Html.Raw((string)section.Content)
+        </div>
+    </div>
+}

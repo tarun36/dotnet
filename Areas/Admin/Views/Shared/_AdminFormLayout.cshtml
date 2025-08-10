@@ -1,0 +1,27 @@
+@{
+    var formTitle = ViewData["FormTitle"] as string ?? "Form";
+    var formIcon = ViewData["FormIcon"] as string ?? "fas fa-edit";
+    var sidebarContent = ViewData["SidebarContent"] as string;
+    var showSidebar = !string.IsNullOrEmpty(sidebarContent);
+    var formColClass = showSidebar ? "col-lg-8" : "col-12";
+}
+
+<div class="row">
+    <div class="@formColClass">
+        <div class="card dashboard-card">
+            <div class="card-header">
+                <h5 class="card-title mb-0"><i class="@formIcon me-2"></i>@formTitle</h5>
+            </div>
+            <div class="card-body">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    @if (showSidebar)
+    {
+        <div class="col-lg-4">
+            @Html.Raw(sidebarContent)
+        </div>
+    }
+</div>

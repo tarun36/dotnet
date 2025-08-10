@@ -1,0 +1,35 @@
+@{
+    var title = ViewData["PageTitle"] as string ?? "Page";
+    var subtitle = ViewData["PageSubtitle"] as string ?? "";
+    var icon = ViewData["PageIcon"] as string ?? "fas fa-cog";
+    var backUrl = ViewData["BackUrl"] as string;
+    var backText = ViewData["BackText"] as string ?? "Back";
+    var actionUrl = ViewData["ActionUrl"] as string;
+    var actionText = ViewData["ActionText"] as string;
+    var actionIcon = ViewData["ActionIcon"] as string ?? "fas fa-plus";
+}
+
+<!-- Page Header -->
+<div class="d-flex justify-content-between align-items-center mb-4" style="margin-top: 20px;">
+    <div>
+        <h2 class="mb-1"><i class="@icon me-2"></i>@title</h2>
+        @if (!string.IsNullOrEmpty(subtitle))
+        {
+            <p class="text-muted mb-0">@subtitle</p>
+        }
+    </div>
+    <div class="d-flex gap-2">
+        @if (!string.IsNullOrEmpty(backUrl))
+        {
+            <a href="@backUrl" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>@backText
+            </a>
+        }
+        @if (!string.IsNullOrEmpty(actionUrl))
+        {
+            <a href="@actionUrl" class="btn btn-primary">
+                <i class="@actionIcon me-2"></i>@actionText
+            </a>
+        }
+    </div>
+</div>

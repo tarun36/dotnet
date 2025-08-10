@@ -1,0 +1,68 @@
+@model Group5ECommerceApp.Models.Product
+
+<div class="modal_zoom_gallery">
+    <div class="product_zoom_thumb">
+        <img src="@(!string.IsNullOrEmpty(Model.ImageName) ? Model.ImageName : "/assets/img/product/product1.jpg")" alt="@Model.Title" loading="lazy">
+    </div>
+</div>
+<div class="modal_right">
+    <div class="modal_title mb-10">
+        <h2>@Model.Title</h2>
+    </div>
+    <div class="modal_price mb-10">
+        @if (Model.Price.HasValue)
+        {
+            <span class="new_price">@Model.Price.Value.ToString("C")</span>
+            @if (Model.Discount > 0 && Model.Price.HasValue)
+            {
+                var originalPrice = Model.Price.Value / (1 - Model.Discount.Value / 100m);
+                <span class="old_price">@originalPrice.ToString("C")</span>
+            }
+        }
+    </div>
+    <div class="modal_description mb-15">
+        <p>@(Model.Description ?? "No description available.")</p>
+        @if (Model.Category != null)
+        {
+            <p><strong>Category:</strong> @Model.Category.CategoryName</p>
+        }
+        @if (Model.Qty.HasValue)
+        {
+            <p><strong>Availability:</strong> 
+                @if (Model.Qty.Value > 0)
+                {
+                    <span class="text-success">In Stock (@Model.Qty.Value available)</span>
+                }
+                else
+                {
+                    <span class="text-danger">Out of Stock</span>
+                }
+            </p>
+        }
+    </div>
+    <div class="modal_add_to_cart">
+        <form action="#" onsubmit="return false;">
+            <input min="1" max="@(Model.Qty ?? 99)" step="1" value="1" type="number" id="quickViewQuantity">
+            <button type="button" onclick="addToCartFromQuickView(@Model.Id)">add to cart</button>
+        </form>
+    </div>
+    <div class="modal_actions mt-3">
+        <a href="@Url.Action("Details", "Products", new { id = Model.Id })" class="btn btn-outline-primary btn-sm">View Full Details</a>
+        <button type="button" class="btn btn-outline-secondary btn-sm ml-2" onclick="addToWishlist(@Model.Id)">
+            <i class="icon-heart"></i> Wishlist
+        </button>
+    </div>
+</div>
+
+<script>
+    function addToCartFromQuickView(productId) {
+        var quantity = document.getElementById('quickViewQuantity').value;
+        // TODO: Implement add to cart functionality
+        alert('Add to cart functionality will be implemented next! Product ID: ' + productId + ', Quantity: ' + quantity);
+    }
+    
+    function addToWishlist(productId) {
+        // TODO: Implement add to wishlist functionality
+        alert('Add to wishlist functionality will be implemented next! Product ID: ' + productId);
+    }
+</script>

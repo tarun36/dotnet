@@ -1,0 +1,70 @@
+@model Group5ECommerceApp.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container" style="margin-top: 120px; margin-bottom: 50px;">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-lg border-0" style="border-radius: 15px; overflow: hidden;">
+                <div class="card-header text-center py-4" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); border: none;">
+                    <h4 class="mb-0 text-white fw-bold">
+                        <i class="icon-user icons me-2"></i>Sign In
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Login" method="post">
+                        <input type="hidden" name="ReturnUrl" value="@ViewData["ReturnUrl"]" />
+                        
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                        
+                        <div class="mb-4">
+                            <label asp-for="Email" class="form-label fw-semibold text-dark">
+                                <i class="icon-envelope-letter icons me-2 text-success"></i>Email Address
+                            </label>
+                            <input asp-for="Email" class="form-control form-control-lg" 
+                                   style="border-radius: 10px; border: 2px solid #e9ecef; transition: all 0.3s ease;" 
+                                   placeholder="Enter your email address" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label asp-for="Password" class="form-label fw-semibold text-dark">
+                                <i class="icon-lock icons me-2 text-success"></i>Password
+                            </label>
+                            <input asp-for="Password" class="form-control form-control-lg" 
+                                   style="border-radius: 10px; border: 2px solid #e9ecef; transition: all 0.3s ease;" 
+                                   placeholder="Enter your password" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+                        
+                        <div class="mb-4 form-check">
+                            <input asp-for="RememberMe" class="form-check-input" style="width: 18px; height: 18px;" />
+                            <label asp-for="RememberMe" class="form-check-label ms-2 text-muted">
+                                Keep me signed in
+                            </label>
+                        </div>
+                        
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-lg text-white fw-bold" 
+                                    style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); border-radius: 10px; border: none; padding: 12px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);">
+                                <i class="icon-login icons me-2"></i>Sign In
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3" style="background-color: #f8f9fa; border-top: 1px solid #e9ecef;">
+                    <p class="mb-0 text-muted">
+                        Don't have an account? 
+                        <a asp-action="Register" class="text-decoration-none fw-semibold" 
+                           style="color: #28a745; transition: color 0.3s ease;">Sign up here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

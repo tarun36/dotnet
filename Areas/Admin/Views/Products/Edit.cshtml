@@ -1,0 +1,142 @@
+﻿@model Group5ECommerceApp.Models.Product
+
+@{
+    ViewData["Title"] = "Edit Product";
+    
+    // Page Header Data
+    ViewData["PageTitle"] = "Edit Product";
+    ViewData["PageSubtitle"] = "Update product information";
+    ViewData["PageIcon"] = "fas fa-edit";
+    ViewData["BackUrl"] = Url.Action("Index");
+    ViewData["BackText"] = "Back to Products";
+}
+
+@await Html.PartialAsync("_AdminPageHeader")
+<div class="card dashboard-card">
+    <div class="card-header">
+        <h5 class="card-title mb-0"><i class="fas fa-edit me-2"></i>Edit Product Information</h5>
+    </div>
+    <div class="card-body">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Title" class="form-label"></label>
+                            <input asp-for="Title" class="form-control" placeholder="Enter product title" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="CategoryId" class="form-label">Category</label>
+                            <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId">
+                                <option value="">Select a category</option>
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label"></label>
+                        <input asp-for="Description" class="form-control" placeholder="Brief product description" />
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullDesc" class="form-label">Full Description</label>
+                        <textarea asp-for="FullDesc" class="form-control" rows="4" placeholder="Detailed product description"></textarea>
+                        <span asp-validation-for="FullDesc" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Price" class="form-label"></label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input asp-for="Price" class="form-control" placeholder="0.00" />
+                            </div>
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Discount" class="form-label">Discount (%)</label>
+                            <input asp-for="Discount" class="form-control" placeholder="0" />
+                            <span asp-validation-for="Discount" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label asp-for="Qty" class="form-label">Quantity</label>
+                            <input asp-for="Qty" class="form-control" placeholder="0" />
+                            <span asp-validation-for="Qty" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ImageName" class="form-label">Image Name</label>
+                        <input asp-for="ImageName" class="form-control" placeholder="product-image.jpg" />
+                        <div class="form-text">Enter the filename of the product image (must be uploaded to /images/products/)</div>
+                        <span asp-validation-for="ImageName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" asp-for="IsFeatured" />
+                            <label class="form-check-label" asp-for="IsFeatured">
+                                Featured Product
+                            </label>
+                            <div class="form-text">Featured products are highlighted on the homepage</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Save Changes
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    @if (!string.IsNullOrEmpty(Model.ImageName))
+                    {
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="card-title mb-0"><i class="fas fa-image me-2"></i>Current Product Image</h6>
+                            </div>
+                            <div class="card-body text-center">
+                                <img src="@Url.Content(Model.ImageName)" 
+                                     alt="@Model.Title" 
+                                     class="img-fluid rounded shadow-sm mb-2"
+                                     style="max-height: 300px; object-fit: cover; border: 1px solid #dee2e6;"
+                                     onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                                <div style="display: none; padding: 40px; background-color: #f8f9fa; border: 1px solid #dee2e6; border-radius: 0.375rem; text-align: center;">
+                                    <i class="fas fa-exclamation-triangle fa-2x text-warning mb-2"></i>
+                                    <p class="text-muted mb-0">Image not found</p>
+                                    <small class="text-muted">@Model.ImageName</small>
+                                </div>
+                                <p class="text-muted small mb-0">@Model.ImageName</p>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="card-title mb-0"><i class="fas fa-image me-2"></i>Product Image</h6>
+                            </div>
+                            <div class="card-body text-center">
+                                <div class="text-muted py-5">
+                                    <i class="fas fa-image fa-3x mb-3 opacity-50"></i>
+                                    <p class="mb-0">No image assigned</p>
+                                    <small>Add an image name to display the product image</small>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

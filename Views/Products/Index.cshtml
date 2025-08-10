@@ -1,0 +1,363 @@
+@model Group5ECommerceApp.Models.ViewModels.ProductsIndexViewModel
+@{
+    ViewData["Title"] = "Shop - Products";
+}
+
+<!--shop  area start-->
+<div class="shop_section shop_reverse" style="margin-top: 30px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-12">
+                <!--sidebar widget start-->
+                <aside class="sidebar_widget">
+                    <div class="widget_inner">
+                        <div class="widget_list widget_categories">
+                            <h2>Categories</h2>
+                            <ul>
+                                @if (Model.Categories != null)
+                                {
+                                    @foreach (var category in Model.Categories)
+                                    {
+                                        <li>
+                                            <a href="@Url.Action("Index", "Products", new { category = category.CategoryName, q = Model.Q, sort = Model.Sort, page = 1 })" 
+                                               class="@(Model.Category == category.CategoryName ? "active" : "")">
+                                                @category.CategoryName
+                                            </a>
+                                        </li>
+                                    }
+                                }
+                            </ul>
+                        </div>
+                        
+                        <!-- Search and Filter Form -->
+                        <div class="widget_list widget_filter">
+                            <h2>Filter By</h2>
+                            <form method="get" action="@Url.Action("Index", "Products")">
+                                @if (!string.IsNullOrEmpty(Model.Category))
+                                {
+                                    <input type="hidden" name="category" value="@Model.Category" />
+                                }
+                                
+                                <div class="filter__list">
+                                    <h3>Search</h3>
+                                    <input type="text" name="q" value="@Model.Q" placeholder="Search products..." class="form-control" />
+                                </div>
+                                
+                                <div class="filter__list">
+                                    <h3>Sort By</h3>
+                                    <select name="sort" class="form-control">
+                                        @if (Model.Sort == "popular")
+                                        {
+                                            <option value="popular" selected>Most Popular</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="popular">Most Popular</option>
+                                        }
+                                        @if (Model.Sort == "price_asc")
+                                        {
+                                            <option value="price_asc" selected>Price: Low to High</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="price_asc">Price: Low to High</option>
+                                        }
+                                        @if (Model.Sort == "price_desc")
+                                        {
+                                            <option value="price_desc" selected>Price: High to Low</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="price_desc">Price: High to Low</option>
+                                        }
+                                        @if (Model.Sort == "newest")
+                                        {
+                                            <option value="newest" selected>Newest First</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="newest">Newest First</option>
+                                        }
+                                    </select>
+                                </div>
+                                
+                                <div class="filter__list">
+                                    <button type="submit" class="btn btn-primary btn-block">Apply Filters</button>
+                                    @if (!string.IsNullOrEmpty(Model.Q) || !string.IsNullOrEmpty(Model.Category))
+                                    {
+                                        <a href="@Url.Action("Index", "Products")" class="btn btn-secondary btn-block mt-2">Clear Filters</a>
+                                    }
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </aside>
+                <!--sidebar widget end-->
+            </div>
+            <div class="col-lg-9 col-md-12">
+                <!--shop wrapper start-->
+
+                <!--breadcrumbs area start-->
+                <div class="breadcrumb_content">
+                    <ul>
+                        <li><a href="@Url.Action("Index", "Home")">home</a></li>
+                        <li>shop</li>
+                    </ul>
+                </div>
+                <!--breadcrumbs area end-->
+
+                <div class="shop_banner d-flex align-items-center" data-bgimg="/assets/img/bg/shop_bg.jpg">
+                    <div class="shop_banner_text">
+                        <h2>essential <br> wears</h2>
+                        <p>The collections basic items <br> essential for all girls</p>
+                    </div>
+                </div>
+                
+                <!--shop toolbar start-->
+                <div class="shop_toolbar_wrapper d-flex justify-content-between align-items-center">
+                    <div class="page_amount">
+                        <p><span>@(Model.TotalItems)</span> Products Found</p>
+                    </div>
+                    <div class="sorting_by d-flex align-items-center">
+                        <span>SORT BY :</span>
+                        <form class="select_option" method="get" action="@Url.Action("Index", "Products")">
+                            @if (!string.IsNullOrEmpty(Model.Q))
+                            {
+                                <input type="hidden" name="q" value="@Model.Q" />
+                            }
+                            @if (!string.IsNullOrEmpty(Model.Category))
+                            {
+                                <input type="hidden" name="category" value="@Model.Category" />
+                            }
+                            <select name="sort" id="short" onchange="this.form.submit()">
+                                @if (Model.Sort == "popular")
+                                {
+                                    <option value="popular" selected>Most Popular</option>
+                                }
+                                else
+                                {
+                                    <option value="popular">Most Popular</option>
+                                }
+                                @if (Model.Sort == "price_asc")
+                                {
+                                    <option value="price_asc" selected>Price: Low to High</option>
+                                }
+                                else
+                                {
+                                    <option value="price_asc">Price: Low to High</option>
+                                }
+                                @if (Model.Sort == "price_desc")
+                                {
+                                    <option value="price_desc" selected>Price: High to Low</option>
+                                }
+                                else
+                                {
+                                    <option value="price_desc">Price: High to Low</option>
+                                }
+                                @if (Model.Sort == "newest")
+                                {
+                                    <option value="newest" selected>Newest First</option>
+                                }
+                                else
+                                {
+                                    <option value="newest">Newest First</option>
+                                }
+                            </select>
+                        </form>
+                    </div>
+                    <div class="toolbar_btn_wrapper d-flex align-items-center">
+                        <div class="view_btn">
+                            <a class="view" href="#">VIEW</a>
+                        </div>
+                        <div class="shop_toolbar_btn">
+                            <ul class="d-flex align-items-center">
+                                <li><a href="#" class="active btn-grid-3" data-role="grid_3" data-tippy="3" data-tippy-inertia="true" data-tippy-delay="50" data-tippy-arrow="true" data-tippy-placement="top"><i class="ion-grid"></i></a></li>
+                                <li><a href="#" class="btn-list" data-role="grid_list" data-tippy="List" data-tippy-inertia="true" data-tippy-delay="50" data-tippy-arrow="true" data-tippy-placement="top"><i class="ion-navicon"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!--shop toolbar end-->
+                
+                @if (Model.Items == null || !Model.Items.Any())
+                {
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="text-center py-5">
+                                <h3>No products found</h3>
+                                <p>Try adjusting your search criteria or browse all products.</p>
+                                <a href="@Url.Action("Index", "Products")" class="btn btn-primary">View All Products</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="row shop_wrapper">
+                        @if (Model.Items != null)
+                        {
+                            @foreach (var product in Model.Items)
+                            {
+                                <partial name="_ProductCard" model="product" />
+                            }
+                        }
+                    </div>
+                    
+                    <!-- Pagination -->
+                    @if (Model.TotalPages > 1)
+                    {
+                        <div class="pagination_style pagination justify-content-center">
+                            <ul class="d-flex">
+                                @{
+                                    var prevPage = Model.Page - 1;
+                                    var nextPage = Model.Page + 1;
+                                }
+                                
+                                @if (Model.HasPreviousPage)
+                                {
+                                    <li>
+                                        <a asp-action="Index" asp-route-q="@Model.Q" asp-route-category="@Model.Category" 
+                                           asp-route-sort="@Model.Sort" asp-route-page="@prevPage">&lt;&lt;</a>
+                                    </li>
+                                }
+                                
+                                @for (int i = Model.StartPage; i <= Model.EndPage; i++)
+                                {
+                                    <li>
+                                        @if (i == Model.Page)
+                                        {
+                                            <a asp-action="Index" asp-route-q="@Model.Q" asp-route-category="@Model.Category" 
+                                               asp-route-sort="@Model.Sort" asp-route-page="@i" 
+                                               class="current">@i</a>
+                                        }
+                                        else
+                                        {
+                                            <a asp-action="Index" asp-route-q="@Model.Q" asp-route-category="@Model.Category" 
+                                               asp-route-sort="@Model.Sort" asp-route-page="@i">@i</a>
+                                        }
+                                    </li>
+                                }
+                                
+                                @if (Model.HasNextPage)
+                                {
+                                    <li>
+                                        <a asp-action="Index" asp-route-q="@Model.Q" asp-route-category="@Model.Category" 
+                                           asp-route-sort="@Model.Sort" asp-route-page="@nextPage">&gt;&gt;</a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                }
+
+                <!--shop wrapper end-->
+            </div>
+        </div>
+    </div>
+</div>
+<!--shop  area end-->
+
+<!--newsletter section start-->
+<section class="newsletter_section newsletter_padding border-top">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="newsletter_inner d-flex justify-content-between align-items-center">
+                    <div class="newsletter_text">
+                        <h3>keep connected</h3>
+                        <p>Get updates by subscribe our weekly newsletter</p>
+                    </div>
+                    <div class="newsletter_subscribe">
+                        <form id="mc-form">
+                            <input class="border-0" id="mc-email" type="email" autocomplete="off" placeholder="Enter your email address">
+                            <i class="icon-envelope-open icons"></i>
+                            <button class="border-0" id="mc-submit">Subscribe</button>
+                        </form>
+                        <!-- mailchimp-alerts Start -->
+                        <div class="mailchimp-alerts text-centre">
+                            <div class="mailchimp-submitting"></div><!-- mailchimp-submitting end -->
+                            <div class="mailchimp-success"></div><!-- mailchimp-success end -->
+                            <div class="mailchimp-error"></div><!-- mailchimp-error end -->
+                        </div><!-- mailchimp-alerts end -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--newsletter section end-->
+
+<!-- modal area start-->
+<div class="modal fade" id="modal_box" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true"><i class="ion-android-close"></i></span>
+            </button>
+            <div class="modal_body">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12">
+                            <div id="quickViewContent">
+                                <!-- Quick view content will be loaded here via AJAX -->
+                                <div class="text-center py-5">
+                                    <div class="spinner-border" role="status">
+                                        <span class="sr-only">Loading...</span>
+                                    </div>
+                                    <p class="mt-2">Loading product details...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- modal area end-->
+
+@section Scripts {
+    <!-- Custom JS for Quick View -->
+    <script>
+        function openQuickView(productId) {
+            // Show loading state
+            $('#quickViewContent').html(`
+                <div class="text-center py-5">
+                    <div class="spinner-border" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                    <p class="mt-2">Loading product details...</p>
+                </div>
+            `);
+            
+            // Show modal
+            $('#modal_box').modal('show');
+            
+            // Load product data via AJAX
+            $.get('@Url.Action("QuickView", "Products")', { id: productId })
+                .done(function(data) {
+                    $('#quickViewContent').html(data);
+                })
+                .fail(function() {
+                    $('#quickViewContent').html(`
+                        <div class="text-center py-5">
+                            <div class="alert alert-danger">
+                                <h4>Error</h4>
+                                <p>Failed to load product details. Please try again.</p>
+                            </div>
+                        </div>
+                    `);
+                });
+        }
+        
+        // Initialize tooltips when modal content is loaded
+        $('#modal_box').on('shown.bs.modal', function () {
+            if (typeof tippy !== 'undefined') {
+                tippy('[data-tippy]', {
+                    arrow: true,
+                    delay: [50, 0]
+                });
+            }
+        });
+    </script>
+}

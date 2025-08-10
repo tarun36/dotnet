@@ -1,0 +1,79 @@
+﻿@model IEnumerable<Group5ECommerceApp.Models.Category>
+
+@{
+    ViewData["Title"] = "Categories Management";
+    
+    // Page Header Data
+    ViewData["PageTitle"] = "Categories Management";
+    ViewData["PageSubtitle"] = "Organize and manage product categories";
+    ViewData["PageIcon"] = "fas fa-tags";
+    ViewData["ActionUrl"] = Url.Action("Create");
+    ViewData["ActionText"] = "Add New Category";
+    ViewData["ActionIcon"] = "fas fa-plus";
+}
+
+@await Html.PartialAsync("_AdminPageHeader")
+
+<!-- Categories Table -->
+<div class="card dashboard-card">
+    <div class="card-header">
+        <h5 class="card-title mb-0"><i class="fas fa-list me-2"></i>All Categories</h5>
+    </div>
+    <div class="card-body p-0">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.CategoryName)</th>
+                            <th>@Html.DisplayNameFor(model => model.Description)</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@Html.DisplayFor(modelItem => item.CategoryName)</strong>
+                            </td>
+                            <td>
+                                <span class="text-muted">@(item.Description?.Length > 80 ? item.Description.Substring(0, 80) + "..." : item.Description)</span>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Details" asp-route-id="@item.Id" 
+                                       class="btn btn-sm btn-outline-info" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" 
+                                       class="btn btn-sm btn-outline-primary" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" 
+                                       class="btn btn-sm btn-outline-danger" title="Delete"
+                                       onclick="return confirm('Are you sure you want to delete this category?')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-tags fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">No categories found</h5>
+                <p class="text-muted">Start by creating your first category</p>
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Create First Category
+                </a>
+            </div>
+        }
+    </div>
+</div>

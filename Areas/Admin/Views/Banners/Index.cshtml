@@ -1,0 +1,117 @@
+﻿@model IEnumerable<Group5ECommerceApp.Models.Banner>
+
+@{
+    ViewData["Title"] = "Banners Management";
+    
+    // Page Header Data
+    ViewData["PageTitle"] = "Banners Management";
+    ViewData["PageSubtitle"] = "Manage your website banners and promotional content";
+    ViewData["PageIcon"] = "fas fa-image";
+    ViewData["ActionUrl"] = Url.Action("Create");
+    ViewData["ActionText"] = "Add New Banner";
+    ViewData["ActionIcon"] = "fas fa-plus";
+}
+
+@await Html.PartialAsync("_AdminPageHeader")
+
+
+
+<!-- Banners Table -->
+<div class="card dashboard-card">
+    <div class="card-header">
+        <h5 class="card-title mb-0"><i class="fas fa-list me-2"></i>All Banners</h5>
+    </div>
+    <div class="card-body p-0">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Image</th>
+                            <th>@Html.DisplayNameFor(model => model.Title)</th>
+                            <th>@Html.DisplayNameFor(model => model.SubTitle)</th>
+                            <th>@Html.DisplayNameFor(model => model.Position)</th>
+                            <th>@Html.DisplayNameFor(model => model.Priority)</th>
+                            <th>@Html.DisplayNameFor(model => model.Link)</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.OrderBy(b => b.Priority))
+                    {
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.ImageName))
+                                {
+                                    <img class="rounded" src="/images/banners/@item.ImageName" 
+                                         alt="@item.Title" style="width: 60px; height: 40px; object-fit: cover;" />
+                                }
+                                else
+                                {
+                                    <div class="bg-light rounded d-flex align-items-center justify-content-center" 
+                                         style="width: 60px; height: 40px;">
+                                        <i class="fas fa-image text-muted"></i>
+                                    </div>
+                                }
+                            </td>
+                            <td>
+                                <strong>@Html.DisplayFor(modelItem => item.Title)</strong>
+                            </td>
+                            <td>
+                                <span class="text-muted">@(item.SubTitle?.Length > 50 ? item.SubTitle.Substring(0, 50) + "..." : item.SubTitle)</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary">@Html.DisplayFor(modelItem => item.Position)</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary">@Html.DisplayFor(modelItem => item.Priority)</span>
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.Link))
+                                {
+                                    <a href="@item.Link" target="_blank" class="text-decoration-none">
+                                        <i class="fas fa-external-link-alt me-1"></i>View
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No link</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Details" asp-route-id="@item.Id" 
+                                       class="btn btn-sm btn-outline-info" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" 
+                                       class="btn btn-sm btn-outline-primary" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" 
+                                       class="btn btn-sm btn-outline-danger" title="Delete"
+                                       onclick="return confirm('Are you sure you want to delete this banner?')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-images fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">No banners found</h5>
+                <p class="text-muted">Start by creating your first banner</p>
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Create First Banner
+                </a>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,94 @@
+@model Group5ECommerceApp.Models.Product
+
+<div class="col-lg-4 col-md-4 col-sm-6 col-6">
+    <div class="single_product">
+        <div class="product_thumb">
+            <a href="@Url.Action("Details", "Products", new { id = Model.Id })">
+                <img class="primary_img" src="@Url.Content(!string.IsNullOrEmpty(Model.ImageName) ? Model.ImageName : "/assets/img/product/product1.jpg")" alt="@Model.Title" loading="lazy">
+            </a>
+            <div class="product_action">
+                <ul>
+                    <li class="wishlist">
+                        <a href="#" data-tippy="Wishlist" data-tippy-inertia="true" data-tippy-delay="50"
+                           data-tippy-arrow="true" data-tippy-placement="left">
+                            <i class="icon-heart icons"></i>
+                        </a>
+                    </li>
+                    <li class="quick_view">
+                        <a href="#" onclick="openQuickView(@Model.Id)" data-tippy="Quick View" 
+                           data-tippy-inertia="true" data-tippy-delay="50" data-tippy-arrow="true" 
+                           data-tippy-placement="left">
+                            <i class="icon-size-fullscreen icons"></i>
+                        </a>
+                    </li>
+                    <li class="compare">
+                        <a data-tippy="Compare" href="#" data-tippy-inertia="true" data-tippy-delay="50"
+                           data-tippy-arrow="true" data-tippy-placement="left">
+                            <i class="icon-refresh icons"></i>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            @if (Model.Discount > 0)
+            {
+                <div class="product_label">
+                    <span>-@Model.Discount%</span>
+                </div>
+            }
+        </div>
+        <div class="product_content grid_content text-center">
+            <div class="product_ratting">
+                <ul class="d-flex justify-content-center">
+                    <li><a href="#"><i class="ion-android-star"></i></a></li>
+                    <li><a href="#"><i class="ion-android-star"></i></a></li>
+                    <li><a href="#"><i class="ion-android-star"></i></a></li>
+                    <li><a href="#"><i class="ion-android-star"></i></a></li>
+                    <li><a href="#"><i class="ion-android-star"></i></a></li>
+                    <li><span>(2)</span></li>
+                </ul>
+            </div>
+            <h4 class="product_name">
+                <a href="@Url.Action("Details", "Products", new { id = Model.Id })">@Model.Title</a>
+            </h4>
+            <div class="price_box">
+                @if (Model.Price.HasValue)
+                {
+                    <span class="current_price">@Model.Price.Value.ToString("C")</span>
+                    @if (Model.Discount > 0 && Model.Price.HasValue)
+                    {
+                        var originalPrice = Model.Price.Value / (1 - Model.Discount.Value / 100m);
+                        <span class="old_price">@originalPrice.ToString("C")</span>
+                    }
+                }
+            </div>
+            <div class="add_to_cart">
+                <a class="btn btn-primary" href="#" data-tippy="Add To Cart" data-tippy-inertia="true" 
+                   data-tippy-delay="50" data-tippy-arrow="true" data-tippy-placement="top">Add To Cart</a>
+            </div>
+        </div>
+        <div class="product_list_content">
+            <h4 class="product_name">
+                <a href="@Url.Action("Details", "Products", new { id = Model.Id })">@Model.Title</a>
+            </h4>
+            <p><a href="#">@(Model.Category?.CategoryName ?? "Uncategorized")</a></p>
+            <div class="price_box">
+                @if (Model.Price.HasValue)
+                {
+                    <span class="current_price">@Model.Price.Value.ToString("C")</span>
+                    @if (Model.Discount > 0 && Model.Price.HasValue)
+                    {
+                        var originalPrice = Model.Price.Value / (1 - Model.Discount.Value / 100m);
+                        <span class="old_price">@originalPrice.ToString("C")</span>
+                    }
+                }
+            </div>
+            <div class="product_desc">
+                <p>@(Model.Description ?? "No description available.")</p>
+            </div>
+            <div class="add_to_cart">
+                <a class="btn btn-primary" href="#" data-tippy="Add To Cart" data-tippy-inertia="true" 
+                   data-tippy-delay="50" data-tippy-arrow="true" data-tippy-placement="top">Add To Cart</a>
+            </div>
+        </div>
+    </div>
+</div>

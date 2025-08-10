@@ -1,0 +1,124 @@
+﻿@model Group5ECommerceApp.Models.Banner
+
+@{
+    ViewData["Title"] = "Edit Banner";
+    
+    // Page Header Data
+    ViewData["PageTitle"] = "Edit Banner";
+    ViewData["PageSubtitle"] = "Update banner information and settings";
+    ViewData["PageIcon"] = "fas fa-edit";
+    ViewData["BackUrl"] = Url.Action("Index");
+    ViewData["BackText"] = "Back to Banners";
+}
+
+@await Html.PartialAsync("_AdminPageHeader")
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card dashboard-card">
+            <div class="card-header">
+                <h5 class="card-title mb-0"><i class="fas fa-edit me-2"></i>Banner Details</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Edit" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    <input type="hidden" asp-for="Id" />
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Title" class="form-label">
+                                <i class="fas fa-heading me-1"></i>Banner Title
+                            </label>
+                            <input asp-for="Title" class="form-control" placeholder="Enter banner title" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Priority" class="form-label">
+                                <i class="fas fa-sort-numeric-up me-1"></i>Priority
+                            </label>
+                            <input asp-for="Priority" type="number" class="form-control" min="1" />
+                            <div class="form-text">Lower numbers appear first</div>
+                            <span asp-validation-for="Priority" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="SubTitle" class="form-label">
+                            <i class="fas fa-align-left me-1"></i>Banner Subtitle
+                        </label>
+                        <textarea asp-for="SubTitle" class="form-control" rows="3" placeholder="Enter banner subtitle or description"></textarea>
+                        <span asp-validation-for="SubTitle" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Position" class="form-label">
+                                <i class="fas fa-map-marker-alt me-1"></i>Banner Position
+                            </label>
+                            <select asp-for="Position" class="form-select">
+                                <option value="Slider">Slider (Main slideshow)</option>
+                                <option value="Banner1">Banner 1 (Secondary)</option>
+                                <option value="Banner2">Banner 2 (Promotional)</option>
+                            </select>
+                            <span asp-validation-for="Position" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Link" class="form-label">
+                                <i class="fas fa-link me-1"></i>Banner Link (Optional)
+                            </label>
+                            <input asp-for="Link" type="text" class="form-control" placeholder="index.html or https://example.com" />
+                            <div class="form-text">Where users go when they click the banner</div>
+                            <span asp-validation-for="Link" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="ImageFile" class="form-label">
+                            <i class="fas fa-image me-1"></i>Banner Image
+                        </label>
+                        <input type="file" name="ImageFile" id="ImageFile" class="form-control" accept="image/*" />
+                        <div class="form-text">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Leave empty to keep current image. Recommended size: 1920x600px for slider, 600x400px for other banners.
+                        </div>
+                        <span asp-validation-for="ImageName" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Update Banner
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">
+                            <i class="fas fa-times me-2"></i>Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <!-- Current Image Preview -->
+        @if (!string.IsNullOrEmpty(Model.ImageName))
+        {
+            <div class="card dashboard-card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0"><i class="fas fa-image me-2"></i>Current Image</h5>
+                </div>
+                <div class="card-body text-center">
+                    <img src="/images/banners/@Model.ImageName" alt="@Model.Title" class="img-fluid rounded" style="max-height: 200px;" />
+                    <div class="mt-2 small text-muted">@Model.ImageName</div>
+                </div>
+            </div>
+        }
+
+    
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

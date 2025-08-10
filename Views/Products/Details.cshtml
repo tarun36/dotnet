@@ -1,0 +1,237 @@
+@model Group5ECommerceApp.Models.Product
+@{
+    ViewData["Title"] = Model.Title ?? "Product Details";
+}
+
+<!--breadcrumbs area start-->
+<div class="breadcrumbs_area">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="breadcrumb_content">
+                    <ul>
+                        <li><a href="@Url.Action("Index", "Home")">home</a></li>
+                        <li><a href="@Url.Action("Index", "Products")">shop</a></li>
+                        @if (Model.Category != null)
+                        {
+                            <li><a href="@Url.Action("Index", "Products", new { category = Model.Category.CategoryName })">@Model.Category.CategoryName</a></li>
+                        }
+                        <li>@Model.Title</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--breadcrumbs area end-->
+
+<!--product details start-->
+<div class="product_details">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 col-md-6">
+                <div class="product_details_gallery">
+                    <div class="product_details_gallery_left">
+                        <div class="product_details_gallery_left_img">
+                            <img src="@(!string.IsNullOrEmpty(Model.ImageName) ? Model.ImageName : "/assets/img/product/product1.jpg")" alt="@Model.Title" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6">
+                <div class="product_details_content">
+                    <h2>@Model.Title</h2>
+                    
+                    @if (Model.Category != null)
+                    {
+                        <div class="product_details_content_category">
+                            <span>Category: </span>
+                            <a href="@Url.Action("Index", "Products", new { category = Model.Category.CategoryName })">@Model.Category.CategoryName</a>
+                        </div>
+                    }
+                    
+                    <div class="product_details_content_price">
+                        @if (Model.Price.HasValue)
+                        {
+                            <span class="current_price">@Model.Price.Value.ToString("C")</span>
+                            @if (Model.Discount > 0 && Model.Price.HasValue)
+                            {
+                                var originalPrice = Model.Price.Value / (1 - Model.Discount.Value / 100m);
+                                <span class="old_price">@originalPrice.ToString("C")</span>
+                                <span class="discount_badge">-@Model.Discount% OFF</span>
+                            }
+                        }
+                    </div>
+                    
+                    <div class="product_details_content_rating">
+                        <ul class="d-flex">
+                            <li><a href="#"><i class="ion-android-star"></i></a></li>
+                            <li><a href="#"><i class="ion-android-star"></i></a></li>
+                            <li><a href="#"><i class="ion-android-star"></i></a></li>
+                            <li><a href="#"><i class="ion-android-star"></i></a></li>
+                            <li><a href="#"><i class="ion-android-star"></i></a></li>
+                            <li><span>(2 reviews)</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="product_details_content_description">
+                        <p>@(Model.Description ?? "No description available.")</p>
+                    </div>
+                    
+                    @if (!string.IsNullOrEmpty(Model.FullDesc))
+                    {
+                        <div class="product_details_content_full_description">
+                            <h4>Product Details</h4>
+                            <p>@Model.FullDesc</p>
+                        </div>
+                    }
+                    
+                    <div class="product_details_content_quantity">
+                        <label>Quantity:</label>
+                        <input type="number" value="1" min="1" max="@(Model.Qty ?? 99)" class="form-control" style="width: 80px; display: inline-block;">
+                    </div>
+                    
+                    <div class="product_details_content_action">
+                        <button class="btn btn-primary btn-lg" onclick="addToCart(@Model.Id)">
+                            <i class="icon-basket-loaded"></i> Add to Cart
+                        </button>
+                        <button class="btn btn-outline-primary btn-lg ml-2" onclick="addToWishlist(@Model.Id)">
+                            <i class="icon-heart"></i> Add to Wishlist
+                        </button>
+                    </div>
+                    
+                    <div class="product_details_content_meta">
+                        <span><strong>SKU:</strong> @Model.Id</span>
+                        @if (Model.Qty.HasValue)
+                        {
+                            <span><strong>Availability:</strong> 
+                                @if (Model.Qty.Value > 0)
+                                {
+                                    <span class="text-success">In Stock (@Model.Qty.Value available)</span>
+                                }
+                                else
+                                {
+                                    <span class="text-danger">Out of Stock</span>
+                                }
+                            </span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--product details end-->
+
+<!--product info start-->
+<div class="product_d_full_description">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="product_d_inner">
+                    <div class="product_d_nav">
+                        <ul class="nav nav-tabs" id="productTab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" id="description-tab" data-toggle="tab" href="#description" role="tab" aria-controls="description" aria-selected="true">Description</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="reviews-tab" data-toggle="tab" href="#reviews" role="tab" aria-controls="reviews" aria-selected="false">Reviews</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="shipping-tab" data-toggle="tab" href="#shipping" role="tab" aria-controls="shipping" aria-selected="false">Shipping & Returns</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="tab-content" id="productTabContent">
+                        <div class="tab-pane fade show active" id="description" role="tabpanel" aria-labelledby="description-tab">
+                            <div class="product_d_nav_content">
+                                <p>@(Model.Description ?? "No description available.")</p>
+                                @if (!string.IsNullOrEmpty(Model.FullDesc))
+                                {
+                                    <p>@Model.FullDesc</p>
+                                }
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="reviews" role="tabpanel" aria-labelledby="reviews-tab">
+                            <div class="product_d_nav_content">
+                                <h4>Customer Reviews</h4>
+                                <p>No reviews yet. Be the first to review this product!</p>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="shipping" role="tabpanel" aria-labelledby="shipping-tab">
+                            <div class="product_d_nav_content">
+                                <h4>Shipping & Returns</h4>
+                                <p>Free shipping on orders over $50. Returns accepted within 30 days.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--product info end-->
+
+<!--related product area start-->
+<div class="related_product_area">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="section_title">
+                    <h2>Related Products</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="related_product_wrapper">
+                    <div class="row" id="relatedProductsContainer">
+                        <!-- Related products will be loaded here via AJAX -->
+                        <div class="col-12 text-center">
+                            <div class="spinner-border" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </div>
+                            <p class="mt-2">Loading related products...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!--related product area end-->
+
+@section Scripts {
+    <script>
+        function addToCart(productId) {
+            // TODO: Implement add to cart functionality
+            alert('Add to cart functionality will be implemented next!');
+        }
+        
+        function addToWishlist(productId) {
+            // TODO: Implement add to wishlist functionality
+            alert('Add to wishlist functionality will be implemented next!');
+        }
+        
+        // Load related products
+        $(document).ready(function() {
+            loadRelatedProducts();
+        });
+        
+        function loadRelatedProducts() {
+            $.get('@Url.Action("RelatedProducts", "Products")', { id: @Model.Id, count: 4 })
+                .done(function(data) {
+                    $('#relatedProductsContainer').html(data);
+                })
+                .fail(function() {
+                    $('#relatedProductsContainer').html(`
+                        <div class="col-12 text-center">
+                            <div class="alert alert-warning">
+                                <p>Unable to load related products at this time.</p>
+                            </div>
+                        </div>
+                    `);
+                });
+        }
+    </script>
+}

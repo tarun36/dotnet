@@ -1,0 +1,8 @@
+@model (string DisplayName, string ColumnName, string SortUrl, string SortIcon)
+
+<th>
+    <a href="@Model.SortUrl" class="text-decoration-none text-dark">
+        @Model.DisplayName
+        <i class="@Model.SortIcon"></i>
+    </a>
+</th>

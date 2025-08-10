@@ -1,0 +1,15 @@
+@using Group5ECommerceApp.Models.QueryParameters
+@model ProductQueryParameters
+@{
+    var currentSort = $"{Model.SortBy}{(Model.SortDescending ? "_desc" : "")}";
+}
+
+<option value="title" selected="@(currentSort == "title")">Title (A-Z)</option>
+<option value="title_desc" selected="@(currentSort == "title_desc")">Title (Z-A)</option>
+<option value="price" selected="@(currentSort == "price")">Price (Low-High)</option>
+<option value="price_desc" selected="@(currentSort == "price_desc")">Price (High-Low)</option>
+<option value="category" selected="@(currentSort == "category")">Category (A-Z)</option>
+<option value="category_desc" selected="@(currentSort == "category_desc")">Category (Z-A)</option>
+<option value="qty" selected="@(currentSort == "qty")">Quantity (Low-High)</option>
+<option value="qty_desc" selected="@(currentSort == "qty_desc")">Quantity (High-Low)</option>
+<option value="featured" selected="@(currentSort == "featured")">Featured First</option>

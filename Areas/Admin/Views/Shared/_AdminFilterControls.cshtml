@@ -1,0 +1,53 @@
+@using Group5ECommerceApp.Models.QueryParameters
+@model BaseQueryParameters
+@{
+    var currentUrl = Context.Request.Path;
+}
+
+<div class="card dashboard-card mb-3">
+    <div class="card-header">
+        <h5 class="card-title mb-0"><i class="fas fa-filter me-2"></i>Filter & Sort</h5>
+    </div>
+    <div class="card-body">
+        <form method="get" asp-action="Index" class="row g-3">
+            <!-- Search Term -->
+            <div class="col-md-4">
+                <label for="searchTerm" class="form-label">Search</label>
+                <input type="text" class="form-control" id="searchTerm" name="searchTerm" 
+                       value="@Model.SearchTerm" placeholder="Search...">
+            </div>
+            
+            <!-- Sort By -->
+            <div class="col-md-3">
+                <label for="sortBy" class="form-label">Sort By</label>
+                <select class="form-select" id="sortBy" name="sortBy">
+                    @await Html.PartialAsync("_SortOptions", Model)
+                </select>
+            </div>
+            
+            <!-- Page Size -->
+            <div class="col-md-2">
+                <label for="pageSize" class="form-label">Show</label>
+                <select class="form-select" id="pageSize" name="pageSize">
+                    <option value="10" selected="@(Model.PageSize == 10)">10</option>
+                    <option value="25" selected="@(Model.PageSize == 25)">25</option>
+                    <option value="50" selected="@(Model.PageSize == 50)">50</option>
+                    <option value="100" selected="@(Model.PageSize == 100)">100</option>
+                </select>
+            </div>
+            
+            <!-- Entity-specific filters will be added here -->
+            @await Html.PartialAsync("_EntitySpecificFilters", Model)
+            
+            <!-- Action Buttons -->
+            <div class="col-md-12 d-flex gap-2 align-items-end">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-search me-2"></i>Apply Filters
+                </button>
+                <a href="@currentUrl" class="btn btn-outline-secondary">
+                    <i class="fas fa-times me-2"></i>Clear Filters
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

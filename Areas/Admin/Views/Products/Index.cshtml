@@ -1,0 +1,210 @@
+﻿@using Group5ECommerceApp.ViewModels
+@using Group5ECommerceApp.Models
+@using Group5ECommerceApp.Models.QueryParameters
+@model AdminIndexViewModel<Product, ProductQueryParameters>
+
+@{
+    ViewData["Title"] = "Products Management";
+    
+    // Page Header Data
+    ViewData["PageTitle"] = "Products Management";
+    ViewData["PageSubtitle"] = "Manage your product catalog and inventory";
+    ViewData["PageIcon"] = "fas fa-box";
+    ViewData["ActionUrl"] = Url.Action("Create");
+    ViewData["ActionText"] = "Add New Product";
+    ViewData["ActionIcon"] = "fas fa-plus";
+}
+
+@await Html.PartialAsync("_AdminPageHeader")
+
+<!-- Filters Section -->
+<div class="card dashboard-card mb-3">
+    <div class="card-header">
+        <h5 class="card-title mb-0"><i class="fas fa-filter me-2"></i>Filter & Sort Products</h5>
+    </div>
+    <div class="card-body">
+        <form method="get" asp-action="Index" class="row g-3">
+            <!-- Search Term -->
+            <div class="col-md-4">
+                <label for="searchTerm" class="form-label">Search Products</label>
+                <input type="text" class="form-control" id="searchTerm" name="searchTerm" 
+                       value="@Model.QueryParameters.SearchTerm" placeholder="Search by title or description...">
+            </div>
+            
+            <!-- Sort By -->
+            <div class="col-md-3">
+                <label for="sortBy" class="form-label">Sort By</label>
+                <select class="form-select" id="sortBy" name="sortBy">
+                    @await Html.PartialAsync("_ProductSortOptions", Model.QueryParameters)
+                </select>
+            </div>
+            
+            <!-- Page Size -->
+            <div class="col-md-2">
+                <label for="pageSize" class="form-label">Show</label>
+                <select class="form-select" id="pageSize" name="pageSize">
+                    <option value="10" selected="@(Model.QueryParameters.PageSize == 10)">10</option>
+                    <option value="25" selected="@(Model.QueryParameters.PageSize == 25)">25</option>
+                    <option value="50" selected="@(Model.QueryParameters.PageSize == 50)">50</option>
+                    <option value="100" selected="@(Model.QueryParameters.PageSize == 100)">100</option>
+                </select>
+            </div>
+            
+            <!-- Product-specific filters -->
+            @await Html.PartialAsync("_ProductFilters", (Model.QueryParameters, Model.AdditionalData["Categories"] as SelectList))
+            
+            <!-- Action Buttons -->
+            <div class="col-md-12 d-flex gap-2 align-items-end">
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-search me-2"></i>Apply Filters
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                    <i class="fas fa-times me-2"></i>Clear Filters
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Products Table -->
+<div class="card dashboard-card">
+    <div class="card-header">
+        <h5 class="card-title mb-0"><i class="fas fa-list me-2"></i>All Products (@Model.PagedResult.TotalItems)</h5>
+    </div>
+    <div class="card-body p-0">
+        @if (Model.PagedResult.Items.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Image</th>
+                            @await Html.PartialAsync("_AdminSortableHeader", ("Title", "title", @Model.GetSortUrl("title"), @Model.GetSortIcon("title")))
+                            @await Html.PartialAsync("_AdminSortableHeader", ("Category", "category", @Model.GetSortUrl("category"), @Model.GetSortIcon("category")))
+                            @await Html.PartialAsync("_AdminSortableHeader", ("Price", "price", @Model.GetSortUrl("price"), @Model.GetSortIcon("price")))
+                            <th>Discount</th>
+                            @await Html.PartialAsync("_AdminSortableHeader", ("Quantity", "qty", @Model.GetSortUrl("qty"), @Model.GetSortIcon("qty")))
+                            @await Html.PartialAsync("_AdminSortableHeader", ("Featured", "featured", @Model.GetSortUrl("featured"), @Model.GetSortIcon("featured")))
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var item in Model.PagedResult.Items)
+                    {
+                        <tr>
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.ImageName))
+                                {
+                                    <img class="rounded" src="@item.ImageName" 
+                                         alt="@item.Title" style="width: 60px; height: 40px; object-fit: cover;" 
+                                         onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
+                                    <div class="bg-light rounded align-items-center justify-content-center" 
+                                         style="width: 60px; height: 40px; display: none;">
+                                        <i class="fas fa-exclamation-triangle text-warning"></i>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="bg-light rounded d-flex align-items-center justify-content-center" 
+                                         style="width: 60px; height: 40px;">
+                                        <i class="fas fa-image text-muted"></i>
+                                    </div>
+                                }
+                            </td>
+                            <td>
+                                <strong>@Html.DisplayFor(modelItem => item.Title)</strong>
+                                @if (!string.IsNullOrEmpty(item.Description))
+                                {
+                                    <br><small class="text-muted">@(item.Description.Length > 50 ? item.Description.Substring(0, 50) + "..." : item.Description)</small>
+                                }
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary">@Html.DisplayFor(modelItem => item.Category.CategoryName)</span>
+                            </td>
+                            <td>
+                                <strong class="text-success">$@Html.DisplayFor(modelItem => item.Price)</strong>
+                            </td>
+                            <td>
+                                @if (item.Discount > 0)
+                                {
+                                    <span class="badge bg-warning">@item.Discount%</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">-</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.Qty <= 5)
+                                {
+                                    <span class="badge bg-danger">@Html.DisplayFor(modelItem => item.Qty)</span>
+                                }
+                                else if (item.Qty <= 20)
+                                {
+                                    <span class="badge bg-warning">@Html.DisplayFor(modelItem => item.Qty)</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-success">@Html.DisplayFor(modelItem => item.Qty)</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.IsFeatured)
+                                {
+                                    <span class="badge bg-primary"><i class="fas fa-star"></i> Featured</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">-</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Details" asp-route-id="@item.Id" 
+                                       class="btn btn-sm btn-outline-info" title="View Details">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" 
+                                       class="btn btn-sm btn-outline-primary" title="Edit">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" 
+                                       class="btn btn-sm btn-outline-danger" title="Delete"
+                                       onclick="return confirm('Are you sure you want to delete this product?')">
+                                        <i class="fas fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="card-footer">
+                @await Html.PartialAsync("_AdminPagination", Model.PagedResult)
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <i class="fas fa-box fa-3x text-muted mb-3"></i>
+                <h5 class="text-muted">No products found</h5>
+                <p class="text-muted">@(string.IsNullOrEmpty(Model.QueryParameters.SearchTerm) ? "Start by creating your first product" : "Try adjusting your search criteria")</p>
+                @if (string.IsNullOrEmpty(Model.QueryParameters.SearchTerm))
+                {
+                    <a asp-action="Create" class="btn btn-primary">
+                        <i class="fas fa-plus me-2"></i>Create First Product
+                    </a>
+                }
+                else
+                {
+                    <a href="@Url.Action("Index")" class="btn btn-outline-secondary">
+                        <i class="fas fa-times me-2"></i>Clear Filters
+                    </a>
+                }
+            </div>
+        }
+    </div>
+</div>

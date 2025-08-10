@@ -1,0 +1,51 @@
+@using Group5ECommerceApp.Models.QueryParameters
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model (ProductQueryParameters Parameters, SelectList Categories)
+
+<!-- Category Filter -->
+<div class="col-md-3">
+    <label for="categoryId" class="form-label">Category</label>
+    <select class="form-select" id="categoryId" name="categoryId">
+        <option value="">All Categories</option>
+        @if (Model.Categories != null)
+        {
+            @foreach (var item in Model.Categories)
+            {
+                <option value="@item.Value" selected="@item.Selected">@item.Text</option>
+            }
+        }
+    </select>
+</div>
+
+<!-- Price Range -->
+<div class="col-md-2">
+    <label for="minPrice" class="form-label">Min Price ($)</label>
+    <input type="number" class="form-control" id="minPrice" name="minPrice" 
+           value="@Model.Parameters.MinPrice" min="0" step="0.01" placeholder="0.00">
+</div>
+
+<div class="col-md-2">
+    <label for="maxPrice" class="form-label">Max Price ($)</label>
+    <input type="number" class="form-control" id="maxPrice" name="maxPrice" 
+           value="@Model.Parameters.MaxPrice" min="0" step="0.01" placeholder="999.99">
+</div>
+
+<!-- Featured Filter -->
+<div class="col-md-2">
+    <label for="isFeatured" class="form-label">Featured</label>
+    <select class="form-select" id="isFeatured" name="isFeatured">
+        <option value="">All</option>
+        <option value="true" selected="@(Model.Parameters.IsFeatured == true)">Featured Only</option>
+        <option value="false" selected="@(Model.Parameters.IsFeatured == false)">Not Featured</option>
+    </select>
+</div>
+
+<!-- Stock Status -->
+<div class="col-md-2">
+    <label for="inStock" class="form-label">Stock Status</label>
+    <select class="form-select" id="inStock" name="inStock">
+        <option value="">All</option>
+        <option value="true" selected="@(Model.Parameters.InStock == true)">In Stock</option>
+        <option value="false" selected="@(Model.Parameters.InStock == false)">Out of Stock</option>
+    </select>
+</div>

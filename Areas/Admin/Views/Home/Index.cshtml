@@ -1,0 +1,99 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Dashboard Stats Cards -->
+<div class="row mb-4 mt-5">
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card dashboard-card h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="card-icon bg-primary me-3">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <div>
+                    <h5 class="card-title mb-1">Total Orders</h5>
+                    <h3 class="text-primary mb-0">0</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card dashboard-card h-100">
+            <div class="card-body d-flex align-items-center">
+                <div class="card-icon bg-success me-3">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div>
+                    <h5 class="card-title mb-1">Revenue</h5>
+                    <h3 class="text-success mb-0">$0</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card dashboard-card h-150">
+            <div class="card-body d-flex align-items-center">
+                <div class="card-icon bg-info me-3">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div>
+                    <h5 class="card-title mb-1">Products</h5>
+                    <h3 class="text-info mb-0">0</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-3 col-md-6 mb-4">
+        <div class="card dashboard-card h-150">
+            <div class="card-body d-flex align-items-center">
+                <div class="card-icon bg-warning me-3">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div>
+                    <h5 class="card-title mb-1">Customers</h5>
+                    <h3 class="text-warning mb-0">0</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mb-4 mt-5">
+    <div class="col-12">
+        <div class="card dashboard-card">
+            <div class="card-header">
+                <h5 class="card-title mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <a asp-area="Admin" asp-controller="Banners" asp-action="Create" class="btn btn-outline-primary w-100">
+                            <i class="fas fa-plus me-2"></i>Add Banner
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a asp-area="Admin" asp-controller="Menus" asp-action="Create" class="btn btn-outline-success w-100">
+                            <i class="fas fa-plus me-2"></i>Add Menu
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#" class="btn btn-outline-info w-100">
+                            <i class="fas fa-plus me-2"></i>Add Product
+                        </a>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <a href="#" class="btn btn-outline-warning w-100">
+                            <i class="fas fa-chart-line me-2"></i>View Reports
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
